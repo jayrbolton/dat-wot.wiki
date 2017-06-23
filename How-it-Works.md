@@ -4,17 +4,17 @@ This is a high-level (but fairly technical) description of how everything works 
 
 ## About dat
 
-[Dat](https://datproject.org) is a peer-to-peer file sharing protocol similar to bittorrent, but with improved features. In this doc, a **"dat"** refers to a shared directory. A dat can contain any files, and in this library often one dat will contain metadata about other dats. Each dat as an **address** that is unique, private, and gives download access to anyone who has the address.# 
+[Dat](https://datproject.org) is a peer-to-peer file sharing protocol similar to bittorrent, but with improved features. In this doc, a **"dat"** refers to a shared directory. A dat can contain any files, and in this library often one dat will contain metadata about other dats. Each dat as an **address** that is unique, private, and gives download access to anyone who has the address.
 
 ## User setup
 
-A new user is created by entering a user-name (which can be any string) and a passphrase. Using the passhprase, a public and private key pair is generated using elliptic curve cryptography. Also, a new dat is created that holds all the user's public metadata, which call their **public dat**.
+A new user is created by entering a user-name (which can be any string) and a passphrase. Using the passhprase, a public and private key pair is generated. Also, a new dat is created that holds all the user's public metadata, which is called their **public dat**.
 
 This public dat holds the user's **public key** for other users to download. Each user also gets assigned a unique ID that is separate from their public dat address. User accounts can span multiple devices, so they keep the same ID and the same public dat on every device.
 
 ## Creating a dat and encrypting its contents
 
-A user can create a new dat to store their documents, photos, spreadsheets, etc, etc. When they create the dat, all the files in the dat will automatically be encrypted with symmetric encryption using the user's passphrase (using ChaCha20 encryption). When the user needs to access their dat, the files are decrypted and placed in a temporary file system.
+A user can create a new dat to store their documents, photos, spreadsheets, etc, etc. When they create the dat, all the files in the dat will automatically be encrypted with symmetric encryption using the user's passphrase. When the user needs to access their dat, the files are decrypted and placed in a temporary file system.
 
 ## Sharing a dat publicly
 
@@ -22,7 +22,7 @@ After a user has created a dat, they can choose to make it public, in which case
 
 ## Following someone's public activity
 
-In order for user A to follow the public activity of user B, user A can simply enter user B's **public dat address**. Once they do so, user A will download user B's public dat into a `follows` directory. Whenever user B creates any new dats and makes them public, then user A will see it. Any other public activity that user B wishes to share with their followers will automatically become visible, because each of their followers are continuously downloading updates from user B's public dat.## 
+In order for user A to follow the public activity of user B, user A can simply enter user B's **public dat address**. Once they do so, user A will download user B's public dat into a `follows` directory. Whenever user B creates any new dats and makes them public, then user A will see it. Any other public activity that user B wishes to share with their followers will automatically become visible, because each of their followers are continuously downloading updates from user B's public dat.
 
 ## Adding a private contact relationship
 
