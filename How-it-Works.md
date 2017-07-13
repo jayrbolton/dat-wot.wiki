@@ -32,6 +32,10 @@ User A encrypts the address of the **relationship dat** using user B's public ke
 
 When user B checks the status of the handshake with user A, user B reads user A's public dat and sees a handshake file that has user B's ID as the filename. User B then decrypts the handshake file using their own private key, and is able to read the address of the **relationship dat** that user A has created. User B saves that address privately and regularly downloads any changes. This allows user A to send private data to user B (including addresses pointing to other dats).
 
+### Sending private and public messages and metadata among users
+
+Once users have followed each other and/or established relationships, then it is easy to post arbitrary data in their respective public metadats or in their relationship dats for the other user. This would be one way to do user-to-user communication using each other's public keys.
+
 ### Verifying the contact's identity
 
 In order to verify that a user's account is actually the correct person, and not some impostor, we use the PGP-style **web of trust** system. Each user can **sign** the public keys of each of their contacts for whom they are confident is the real person and the correct account for that person. When you add a new contact, you can view the signatures of other contacts you have in common who have vouched for this account.
