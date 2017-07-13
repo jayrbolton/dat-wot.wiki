@@ -66,7 +66,6 @@ Both user accounts and groups can span multiple devices. When a user account has
 
 You can have multiple users on a single device.
 
-## Research Areas
-
+## Open Questions
 - Conflict resolution for real-time editing on group dats, where multiple people have write access
 - Cryptographically-controlled read-write control for group files over dat
