@@ -1,6 +1,6 @@
 `dat-pki` combines all the awesome features from [dat]() with cryptography for identity management and file encryption.
 
-This is a high-level (but fairly technical) description of how everything works (or will work) under this system.
+This is a high-level description of how everything works (or will work) under this system.
 
 ## About dat
 
