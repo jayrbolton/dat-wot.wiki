@@ -1,36 +1,46 @@
-`dat-pki` combines all the peer-to-peer networking features from [dat]() with an extra layer of cryptography for identity management and user-to-user interaction.
+`dat-pki` combines all the peer-to-peer networking features from [dat]() with an extra layer of cryptography for identity management and user-to-user interaction. It is a Node module and can have add-on modules, a CLI, and different UIs in the future.
 
 This is a high-level description of how everything works (or will work) under this system.
 
 ## About dat
 
-[Dat](https://datproject.org) is a peer-to-peer file sharing protocol similar to bittorrent, but with improved features. In this doc, a **"dat"** refers to a shared directory. A dat can contain any files, and in this library often one dat will contain metadata about other dats. Each dat as an **address** that is unique, private, and gives download access to anyone who has the address.
+[Dat](https://datproject.org) is a Nodejs-based peer-to-peer file sharing protocol similar to Bittorrent or IPFS, but with improved features for data that changes over time with versioning. In this doc, a **"dat"** refers to a shared directory. A dat can contain any files, and in this library often one dat will contain metadata about other dats. Each dat has an **key or link** that is unique, private, and gives download access to anyone who has the address.
 
 ## User setup
 
 A new user is created by entering a user-name (which can be any string) and a passphrase. Using the passhprase, a public and private key pair is generated. Also, a new dat is created that holds all the user's public metadata, which is called their **public dat**.
 
-This public dat holds the user's **public key** for other users to download. Each user also gets assigned a unique ID that is separate from their public dat address. User accounts can span multiple devices, so they keep the same ID and the same public dat on every device.
+This public dat holds the user's **public key** for other users to download. Each user also gets assigned a unique ID that is separate from their public dat address. User accounts can span multiple devices, so they can keep the same user ID on every device.
+
+## Sharing your link
+
+You can share the link to your public dat by sending it to your friends, posting it on your website, etc. Other users can "follow" you by saving your link into their own account, which allows them to view and download all your public information, including links to other dats that you share.
 
 ## Creating a dat and encrypting its contents
 
-A user can create a new dat to store their documents, photos, spreadsheets, etc, etc. When they create the dat, all the files in the dat will automatically be encrypted with symmetric encryption using the user's passphrase. When the user needs to access their dat, the files are decrypted and placed in a temporary file system.
+A user can create a new dat to store their documents, photos, spreadsheets, etc. If the device the user is on is untrusted (such as a third-party server), they can use their user's private key to encrypt all the files.
 
 ## Sharing a dat publicly
 
-After a user has created a dat, they can choose to make it public, in which case the files remain unencrypted. The address of the dat is placed in the user's **public dat**, so that anyone else can freely see the dat address and download the files if they follow the user.
+After a user has created a dat, they can choose to make it public. The address of the dat is placed in the user's **public dat**, so that anyone else can freely see the dat address and download the files if they follow the user.
 
 ## Following someone's public activity
 
-In order for user A to follow the public activity of user B, user A can simply enter user B's **public dat address**. Once they do so, user A will download user B's public dat into a `follows` directory. Whenever user B creates any new dats and makes them public, then user A will see it. Any other public activity that user B wishes to share with their followers will automatically become visible, because each of their followers are continuously downloading updates from user B's public dat.
+In order for user A to follow the public activity of user B, user A can simply enter user B's **public dat address**. This public data can include a web page for their user profile and links to other dats they have shared. To download these files, user A will download user B's public dat into a `follows` directory. Whenever user B creates any new dats and publicizes them, then user A will see the updates. Any other public activity that user B wishes to share with their followers will automatically become visible, because each of their followers can continuously download updates from user B's public dat.
 
 ## Adding a private contact relationship
 
-If user A wants to privately share some files with user B, then they need to become **contacts**. To do so, they both initiate a handshake process. When user A initiates a handshake with user B, user A creates a new dat. This new dat is called a **relationship dat** and will hold all the communication data that user A wants to send to user B. The address of this dat is kept totally private.
+Two users can share private data back and forth in a one-to-one communication channel by first establishing a shared private dat using their public/private keys.
 
-User A encrypts the address of the **relationship dat** using user B's public key, which user A can download from user B's **public dat**. User A then places the encrypted address of the relationship dat into their own public dat inside a `handshakes` folder. The filename of this encrypted address is set to be user B's unique ID.
+When user A initiates a handshake with user B, user A creates a new dat. This new dat is called a **relationship dat** and will hold all the communication data that user A wants to send to user B. The address of this dat is kept totally private.
 
-When user B checks the status of the handshake with user A, user B reads user A's public dat and sees a handshake file that has user B's ID as the filename. User B then decrypts the handshake file using their own private key, and is able to read the address of the **relationship dat** that user A has created. User B saves that address privately and regularly downloads any changes. This allows user A to send private data to user B (including addresses pointing to other dats).
+User A encrypts the address of the **relationship dat** using user B's public key, which user A can download from user B's **public dat**. User A then places the encrypted address of the relationship dat into their own public dat inside a `handshakes` folder. The filename of this encrypted address is set to be user B's ID.
+
+When user B checks the status of the handshake with user A, user B reads user A's public dat and sees a handshake file that has user B's ID as the filename. User B then decrypts the handshake file using their own private key, and is able to read the address of the **relationship dat** that user A has created. User B saves that address privately and regularly downloads any changes. 
+
+Each 1:1 private communication channel has two different relationship dats: one for uploading data to the other user, and one for downloading data from the other user. Both relationship dats need to get created using the above handshake process.
+
+Now that this "relationship dat" has been estaThis allows user A to send private data to user B (including addresses pointing to other dats).
 
 ### Sending private and public messages and metadata among users
 
