@@ -1,4 +1,4 @@
-`dat-pki` combines all the awesome features from [dat]() with cryptography for identity management and file encryption.
+`dat-pki` combines all the peer-to-peer networking features from [dat]() with an extra layer of cryptography for identity management and user-to-user interaction.
 
 This is a high-level description of how everything works (or will work) under this system.
 
