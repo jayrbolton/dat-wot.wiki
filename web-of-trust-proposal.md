@@ -16,8 +16,9 @@ Layer 2: key management / keyring
 - dependencies: same as layer 1
 
 Layer 3: communication and encrypted transport
-- runs utp server --- generates something addressable (?) --- receives requests from other users
-- requests are encrypted to receiver's pubkey and signed by sender, 
+- runs utp server --- generate something addressable (?) --- receives requests from other users
+- requests are encrypted to receiver's pubkey and signed by sender
+- requests are all small
 - validates request, hash, and signature (the receiver must have the cert of the sender --- if the receiver does not, then makes a request to fetch the pubkey from the sender before validating the request signature)
 - can receive requests to view pubkey --- will send it back to anyone without verification
 - device network with single user identity  syncing and shared log
@@ -26,3 +27,8 @@ Layer 3: communication and encrypted transport
   - load balancing (?)
   - privkey backup
   - keep log timestamp-sorted and synced across devices
+- dependencies: utp networking stuff + above two layers
+
+Layer 4: dat sharing collaboration 
+- privately share dat address to individuals or closed groups
+- share and verify user-authored metadata on dats
