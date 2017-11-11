@@ -4,7 +4,7 @@ User identity and secure communication channels with libsodium and integration w
 
 This set of modules can be called something like "node-wot" and are only dependent on sodium-universal. A similar system to classic PGP stuff, but with updated technology and some simplified bits
 
-- [wot-identity](https://github.com/jayrbolton/wot-identity): generate user certs, keys, and send simple messages and sign things
+- [wot-identity](https://github.com/jayrbolton/wot-identity): generate user certs, keys, and send simple messages and sign things. cert revocation and expiration
 - [wot-keyring](https://github.com/jayrbolton/wot-keyring): store other users, validate their identity, and view others who validate them (with chains)
 - [wot-serialize](https://github.com/jayrbolton/wot-serialize): save and load users and keyrings to/from disk
 - wot-session: forward secrecy / group keys
