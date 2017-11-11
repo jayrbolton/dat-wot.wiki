@@ -7,18 +7,15 @@ This set of modules can be called something like "node-wot" and are only depende
 - [wot-identity](https://github.com/jayrbolton/wot-identity): generate user certs, keys, and send simple messages and sign things
 - [wot-keyring](https://github.com/jayrbolton/wot-keyring): store other users, validate their identity, and view others who validate them (with chains)
 - [wot-serialize](https://github.com/jayrbolton/wot-serialize): save and load users and keyrings to/from disk
+- wot-session: forward secrecy / group keys
 
-to think about further:
-- building in the ideas from the signal protocol
-- group encryption sessions
-
-## networking layer
+## networking
 
 - every user has their own "public profile dat" which contains their cert, pub keys, and any other data
 - every user runs a discovery-swarm with the id being the address of their public profile dat. users can join this swarm and send their own public profile dat link to the receiving user
 - users can send encrypted dat links to each other or any other arbitrary data, without anything being out-of-band, just through a handful of dats
 
-to think about
+to consider:
 - epidemic networking for messaging and related ideas around user discovery, cross-network content searching, etc
 
 ### device networking
