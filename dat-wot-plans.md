@@ -1,4 +1,4 @@
-User identity and secure communication channels with libsodium and integration with dat. The goal is to add a user layer on top of dat that allows people to send data to each other privately, without needing anything out-of-band, where the user identities can span many dats, logs, devices, etc. The flagship UI that uses all this stuff could be a dropbox style file collaboration / backup app.
+User identity and secure communication channels with libsodium and integration with dat. The goal is to add a user layer on top of dat that allows people to send data to each other privately, without doing anything out-of-band. The user identities can span many dats, logs, devices, etc.
 
 ## user identity crypto layer
 
